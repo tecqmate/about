@@ -681,6 +681,28 @@ ul {
     font-size: 1.05em;
 }
 
+.cover-photo {
+    overflow: hidden;
+    margin: 28px 0 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.25);
+}
+
+.cover-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.cover-photo:hover img {
+    transform: scale(1.03);
+    filter: saturate(1.05);
+}
+
 .profile-card,
 .contact-card {
     padding: 28px;
