@@ -29,7 +29,45 @@
         });
 
         window.addEventListener("resize", function () {
-            if (window.innerWidth > 860) setMenu(false);
+            if (window.innerWidth > 920) setMenu(false);
+        });
+    }
+
+    /* Light / dark theme */
+    var root = document.documentElement;
+    var themeToggle = document.getElementById("themeToggle");
+
+    var applyTheme = function (theme, persist) {
+        root.dataset.theme = theme;
+        var next = theme === "dark" ? "light" : "dark";
+
+        if (themeToggle) {
+            themeToggle.setAttribute("aria-label", "Switch to " + next + " mode");
+            themeToggle.title = "Switch to " + next + " mode";
+        }
+
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0f172a" : "#f8fafc");
+
+        if (persist) {
+            try { localStorage.setItem("theme", theme); } catch (error) { /* storage unavailable */ }
+        }
+    };
+
+    applyTheme(root.dataset.theme || "dark", false);
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+            applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+        });
+    }
+
+    var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    if (systemTheme.addEventListener) {
+        systemTheme.addEventListener("change", function (event) {
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (error) { /* storage unavailable */ }
+            if (!saved) applyTheme(event.matches ? "dark" : "light", false);
         });
     }
 

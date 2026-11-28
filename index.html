@@ -16,7 +16,16 @@
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <link rel="stylesheet" href="css/portfolio.css" />
-        <script>document.documentElement.classList.add('js');</script>
+        <script>
+            document.documentElement.classList.add('js');
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : preferred;
+            } catch (error) {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        </script>
         <script src="js/portfolio.js" defer></script>
         <script type="application/ld+json">
             {
@@ -58,6 +67,8 @@
             <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
             <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
             <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/><path d="M12 7v13"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+            <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
         </svg>
 
         <!-- Header -->
@@ -82,6 +93,10 @@
                         <li><a class="nav-link" href="#experience">Experience</a></li>
                         <li><a class="nav-link" href="#contact">Contact</a></li>
                     </ul>
+                    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
+                        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                    </button>
                     <span class="status-pill nav-status"><span class="status-dot" aria-hidden="true"></span> Available now</span>
                     <a class="btn btn-primary btn-small nav-cta" href="#contact">Hire me <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
                 </div>
@@ -149,35 +164,37 @@
 
             <!-- About -->
             <section class="section" id="about" aria-labelledby="about-title">
-                <div class="container about-grid">
-                    <div class="reveal">
-                        <p class="section-kicker">01 / About</p>
-                        <h2 class="section-title" id="about-title">Engineered for reliability, from database query to production server.</h2>
-                        <p class="lead">I build the unglamorous but critical parts of software: APIs that stay up, pipelines that keep moving, and databases that stay fast as volume grows.</p>
-                        <p>My work spans enterprise banking and financial platforms, high-volume messaging systems, institutional LMS integrations and custom crawlers for sources that never meant to be scraped. I am equally comfortable owning architecture decisions, writing the code, and tuning the Linux stack underneath it.</p>
-                        <ul class="check-list">
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> High-concurrency backend design and query optimisation</li>
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Data extraction from unstructured and non-API sources</li>
-                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> End-to-end ownership: architecture, delivery, deployment, support</li>
-                        </ul>
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="reveal">
+                            <p class="section-kicker">01 / About</p>
+                            <h2 class="section-title" id="about-title">Engineered for reliability, from database query to production server.</h2>
+                            <p class="lead">I build the unglamorous but critical parts of software: APIs that stay up, pipelines that keep moving, and databases that stay fast as volume grows.</p>
+                            <p>My work spans enterprise banking and financial platforms, high-volume messaging systems, institutional LMS integrations and custom crawlers for sources that never meant to be scraped. I am equally comfortable owning architecture decisions, writing the code, and tuning the Linux stack underneath it.</p>
+                            <ul class="check-list">
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> High-concurrency backend design and query optimisation</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Data extraction from unstructured and non-API sources</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> End-to-end ownership: architecture, delivery, deployment, support</li>
+                            </ul>
+                        </div>
 
-                        <figure class="cover-photo">
-                            <img src="assets/img/IMG_20260620_060759.webp" alt="Cover photo of Arvind Sharma" width="1376" height="768" loading="lazy" />
-                        </figure>
+                        <aside class="profile-card reveal" aria-label="Profile snapshot">
+                            <h3>Profile snapshot</h3>
+                            <dl>
+                                <div><dt>Role</dt><dd>Senior Software Developer &amp; Technical Lead</dd></div>
+                                <div><dt>Location</dt><dd>Mira Road (E), Mumbai Suburban, Maharashtra</dd></div>
+                                <div><dt>Availability</dt><dd><span class="text-emerald">Immediate</span> · Remote &amp; Pan-India</dd></div>
+                                <div><dt>Engagement</dt><dd>Freelance · Contract · Full-time payroll</dd></div>
+                                <div><dt>Email</dt><dd><a href="mailto:tecqmat@gmail.com">tecqmat@gmail.com</a></dd></div>
+                                <div><dt>Phone</dt><dd><a href="tel:+917304164348">+91 7304164348</a></dd></div>
+                            </dl>
+                            <a class="btn btn-ghost btn-block" href="cv.html">View print-ready CV <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+                        </aside>
                     </div>
 
-                    <aside class="profile-card reveal" aria-label="Profile snapshot">
-                        <h3>Profile snapshot</h3>
-                        <dl>
-                            <div><dt>Role</dt><dd>Senior Software Developer &amp; Technical Lead</dd></div>
-                            <div><dt>Location</dt><dd>Mira Road (E), Mumbai Suburban, Maharashtra</dd></div>
-                            <div><dt>Availability</dt><dd><span class="text-emerald">Immediate</span> · Remote &amp; Pan-India</dd></div>
-                            <div><dt>Engagement</dt><dd>Freelance · Contract · Full-time payroll</dd></div>
-                            <div><dt>Email</dt><dd><a href="mailto:tecqmat@gmail.com">tecqmat@gmail.com</a></dd></div>
-                            <div><dt>Phone</dt><dd><a href="tel:+917304164348">+91 7304164348</a></dd></div>
-                        </dl>
-                        <a class="btn btn-ghost btn-block" href="cv.html">View print-ready CV <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
-                    </aside>
+                    <figure class="cover-photo reveal">
+                        <img src="assets/img/IMG_20260620_060759.webp" alt="Cover photo of Arvind Sharma" width="1376" height="768" loading="lazy" />
+                    </figure>
                 </div>
             </section>
 
