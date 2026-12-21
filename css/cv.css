@@ -259,6 +259,18 @@ a:hover {
     font-weight: 650;
 }
 
+.cv-updated-link {
+    margin-top: 4px !important;
+    font-size: 0.74rem;
+}
+
+.cv-updated-link a {
+    color: #0f766e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 @media (max-width: 640px) {
     body { padding: 16px 10px 32px; }
     .cv-sheet { padding: 28px 22px; }
