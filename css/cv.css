@@ -76,10 +76,21 @@ a:hover {
 
 .cv-header {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 28px;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px 28px;
+    align-items: center;
     padding-bottom: 22px;
     border-bottom: 3px solid #0d9488;
+}
+
+.cv-photo {
+    width: 108px;
+    height: 132px;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 2px solid #dbe3ee;
+    border-radius: 10px;
+    background: #f1f5f9;
 }
 
 .cv-header h1 {
@@ -271,13 +282,37 @@ a:hover {
     text-underline-offset: 2px;
 }
 
+.cv-personal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 24px;
+}
+
+.cv-personal p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #334155;
+}
+
+.cv-personal strong {
+    display: inline-block;
+    min-width: 98px;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
 @media (max-width: 640px) {
     body { padding: 16px 10px 32px; }
     .cv-sheet { padding: 28px 22px; }
     .cv-header,
-    .cv-skill-groups { grid-template-columns: 1fr; }
+    .cv-skill-groups,
+    .cv-personal { grid-template-columns: 1fr; }
     .cv-header { gap: 18px; }
     .cv-header h1 { font-size: 1.7rem; }
+    .cv-photo { width: 96px; height: 118px; }
     .cv-contact { gap: 2px; }
 }
 
@@ -317,6 +352,12 @@ a:hover {
     .cv-project {
         break-inside: avoid;
         page-break-inside: avoid;
+    }
+
+    .cv-photo {
+        border-color: #ccc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     .cv-section h2,
