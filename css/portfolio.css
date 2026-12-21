@@ -438,9 +438,9 @@ ul {
 .hero-grid {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: clamp(36px, 6vw, 80px);
+    gap: clamp(20px, 3vw, 36px);
 }
 
 .eyebrow {
@@ -523,7 +523,7 @@ ul {
 
 .hero-visual {
     position: relative;
-    justify-self: center;
+    justify-self: end;
     width: min(100%, 240px);
 }
 
@@ -1465,7 +1465,7 @@ ul {
     }
 
     .hero h1 { max-width: 20ch; }
-    .hero-visual { width: min(100%, 340px); margin-top: 10px; }
+    .hero-visual { width: min(100%, 240px); margin-top: 10px; justify-self: center; }
     .float-top { left: -12px; }
     .float-bottom { right: -8px; }
 
