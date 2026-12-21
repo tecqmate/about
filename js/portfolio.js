@@ -110,6 +110,7 @@
     var runCounter = function (element) {
         var target = parseFloat(element.getAttribute("data-count"));
         var decimals = parseInt(element.getAttribute("data-decimals") || "0", 10);
+        var prefix = element.getAttribute("data-prefix") || "";
         var suffix = element.getAttribute("data-suffix") || "";
         var duration = 1300;
         var start = null;
@@ -118,7 +119,7 @@
 
         var draw = function (fraction) {
             var value = target * fraction;
-            element.textContent = (decimals ? value.toFixed(decimals) : Math.round(value)) + suffix;
+            element.textContent = prefix + (decimals ? value.toFixed(decimals) : Math.round(value)) + suffix;
         };
 
         if (reduceMotion) { draw(1); return; }

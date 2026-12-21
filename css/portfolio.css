@@ -732,21 +732,7 @@ ul {
     font-size: 1.05em;
 }
 
-.cover-photo {
-    overflow: hidden;
-    margin: 52px 0 0;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: var(--surface);
-    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.18);
-}
 
-.cover-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
 
 .profile-card,
 .contact-card {
@@ -1427,9 +1413,6 @@ ul {
     background: linear-gradient(180deg, #eff4fa, var(--bg));
 }
 
-:root[data-theme="light"] .cover-photo {
-    box-shadow: var(--shadow);
-}
 
 :root[data-theme="light"] .contact-card input,
 :root[data-theme="light"] .contact-card select,
@@ -1503,7 +1486,7 @@ ul {
     .portrait-frame { border-radius: 22px; }
     .metrics { gap: 12px; }
     .metric { padding: 20px 18px; }
-    .cover-photo { margin-top: 40px; }
+
     .services-grid,
     .work-grid,
     .footer-grid { grid-template-columns: 1fr; }
